@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+     <title>[DA/OM] Admissão</title>
+      <link rel="icon" href="https://i.imgur.com/rWlTzmY.gif" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+     @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;900&display=swap');
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Hanken Grotesk', sans-serif;
+     background: linear-gradient(45deg, #181818 15%, #272014 50%, #181818 75%);
+      background-size: 200% 200%;
+      background-attachment: fixed;
+      animation: gradientAnimation 15s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+ body::after {
+            content: "";
+            position: fixed;
+            bottom: 0;
+            right: -400px;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.imgur.com/RV4oF2w.png');
+            background-repeat: no-repeat;
+            background-position: right bottom;
+            background-size: contain;
+            opacity: 0.3;
+            z-index: -1;
+            pointer-events: none;
+        }
+.container {
+  position: relative;
+  background: #181818;
+  padding: 25px;
+  max-width: 700px;
+  margin-top: -35px; /* sobe o container 30px */
+  margin-bottom: 40px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+
+
+.logo-container {
+    margin-top: 40px; /* ajusta distância do topo */
+    margin-bottom: 10px; /* espaço extra antes do container */
+    opacity: 1; /* garantir que apareça */
+    animation: fadeInDown 0.8s ease-out forwards;
+}
+
+       .logo {
+    width: 100%;
+    max-width: 350px; /* diminuiu de 450px para 350px */
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.container::after,
+.container::before {
+  content: '';
+  position: absolute;
+  background-image: conic-gradient(from var(--angle), transparent 70%, #c0a165);
+  height: 100%;
+  width: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); 
+  z-index: -1;
+  border-radius: 10px;
+  animation: spin 6s linear infinite;
+}
+
+.container::before {
+  filter: blur(1.5rem);
+  opacity: 0.5; 
+}
+
+@keyframes spin {
+  from {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+
+    input, textarea {
+      width: 100%;
+      height: 30px;
+      font-size: 13px;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      background-color: #e7e7e7;
+      border: none;
+    }
+    button {
+      height: 48px;
+      background-color: #c7a565;
+      color: white;
+      padding: 10px 340px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+       .container button:hover {
+        background-color: #685635;
+      }
+
+       .creditos {
+    text-align: center;
+    margin-top: 4px; /* diminuiu de 40px para 10px para subir mais */
+    padding: 20px;
+    border-top: 1px solid #857038;
+    font-size: 14px;
+    color: #ffffffc8;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease;
+}
+
+
+      .creditos p strong {
+        color: rgba(255, 255, 255, 0.95);
+      }
+
+      .creditos i {
+        margin-right: 8px;
+      }
+
+      .creditos .line-break {
+        display: block;
+        margin-top: -10px;
+      }
+
+      .creditos.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+#loadingOverlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.loading-icon {
+    width: 120px;
+    filter: drop-shadow(0 0 8px #c0a165);
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    0% { filter: drop-shadow(0 0 8px #c0a165); }
+    100% { filter: drop-shadow(0 0 18px #c0a165); }
+}
+
+.loading-text {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #c0a165;
+    text-shadow: 0 0 5px #c0a165, 0 0 10px #c0a165;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.loading-text {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #c0a165;
+    text-shadow: 0 0 5px #c0a165, 0 0 10px #c0a165;
+}
+
+.dot {
+    display: inline-block;
+    animation: bounce 0.6s infinite;
+}
+
+.dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-6px); }
+}
+
+  </style>
+</head>
+<body>
+  <div class="logo-container">
+            <img src="https://i.imgur.com/Njom8fK.png" alt="Logo" class="logo" />
+        </div>
+        
+    
+  <div class="container">
+   
+    <form id="entradaForm">
+      
+      <input type="text" id="nickname" name="nickname" placeholder="Insira seu Nickname" required>
+
+      
+      <input type="text" id="presentes" name="presentes" rows="2" placeholder="Militar(es) presente(s): separe por / se houver mais militares." required>
+
+      
+      <input type="text" id="aprovados" name="aprovados" rows="2" placeholder="Militar(es) aprovado(s): separe por / se houver mais militares." >
+
+     
+      <input type="text" id="comentarios" name="comentarios" rows="2" placeholder="Se houver comentários, insira." >
+
+      <button type="submit">Enviar</button>
+     
+     </form>
+</div> <!-- fecha o .container -->
+
+<div id="loadingOverlay">
+    <img src="https://i.imgur.com/rWlTzmY.gif" alt="Carregando" class="loading-icon">
+    <div class="loading-text">
+        Enviando<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+    </div>
+</div>
+
+
+<!-- Créditos -->
+<div class="creditos">
+    <p>
+        <i class="fas fa-code"></i> Desenvolvido por:
+        <strong>i,t</strong>
+    </p>
+    <p class="line-break">
+        <i class="far fa-registered"></i> Todos os direitos reservados à
+        <strong>subcompanhia Ordem Militar (DA).</strong>
+    </p>
+</div>
+
+  <script>
+  // Preenche nickname da URL
+  const params = new URLSearchParams(window.location.search);
+  const userFromURL = params.get("username");
+  if (userFromURL) {
+    document.getElementById("nickname").value = userFromURL;
+  }
+
+  const form = document.getElementById('entradaForm');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Pega valores dos inputs
+    const nickname = document.getElementById('nickname').value.trim();
+    const presentes = document.getElementById('presentes').value.trim();
+    const aprovados = document.getElementById('aprovados').value.trim();
+    const comentarios = document.getElementById('comentarios').value.trim();
+    const dataAtual = new Date().toLocaleDateString('pt-BR');
+
+    if (!nickname || !presentes) {
+      alert("Preencha os campos obrigatórios!");
+      return;
+    }
+
+    // Dados para enviar ao Apps Script
+    const dados = {
+      inicio_aplicacao: dataAtual,
+      horario_envio_test: dataAtual,
+      nickname_aplicador: nickname,
+      nickname_pres: presentes,
+      nickname_aprov: aprovados,
+      comentarios: comentarios
+    };
+
+    try {
+      // Envia para a planilha (Apps Script)
+      const response = await fetch('https://script.google.com/macros/s/AKfycbxuiuQevt1qLOtxdlzdmuA8pPt0dWP5DJY1A-V7xQzGJP_d-dpBO_xX9Z9wGTDtw3Bz/exec', {
+        method: 'POST',
+        body: new URLSearchParams(dados)
+      });
+
+      const result = await response.json();
+
+      if (!result.sucesso) {
+        alert("Erro ao enviar dados: " + result.erro);
+        return;
+      }
+
+      // Monta mensagem para fórum
+      const mensagemForum = `[center][table style="border-color: black; border-radius: 10px; overflow: hidden; width: auto;" bgcolor="#2C5046"][tr][td][center][color=#ffffff][b]ENTRADA DE MEMBROS[/b][/color][/center][/td][/tr][/table][/center]
+[left][color=#2C5046][b]Nickname(s):[/b][/color] ${aprovados || "Nenhum"}
+[color=#2C5046][b]Data:[/b][/color] ${dataAtual}[/left]`;
+
+      // Texto da MP (exemplo resumido)
+      const mpTextoTemplate = `[table    bgcolor="1c1e1c" border="1" style="border-color: black; border-radius: 25px; overflow: hidden; width: 100%;"][tr][td][color=#000000][/color][img]https://i.imgur.com/7bG7MXG.png[/img]
+
+[table    bgcolor="#f9f9f9" border="1" style="border-color: black; border-radius: 20px; overflow: hidden; width: 100%;"][tr][td][color=#000000][/color][font=Poppins][justify][center][table    bgcolor="#1a9b86" border="1" style="border-radius: 15px; overflow: hidden; width: 100%"][tr][td][color=#ffffff][b][size=17]CARTA DE BOAS-VINDAS[/size][/b][/color][/td][/tr][/table][/center]
+
+[font=Lexend Deca][center]Saudações, [b]{USERNAME}[/b]![/center]
+
+[center]Parabéns pela sua aprovação no teste de admissão para a Ordem Militar![/center]
+Em nome de todos os membros, desejo-lhe boas-vindas à subcompanhia e espero que tenha uma excelente adaptação e progresso em sua carreira.
+
+Essa Mensagem Privada tem como objetivo passar algumas informações além das expressas no teste de admissão. Lembrando que aprenderá sobre a postagem de aulas, as metas e gratificações e a política de licença de serviço na Graduação Básica.
+
+[table bgcolor="#1a9b86" border="1" style="border-radius: 5px; overflow: hidden; width: 100%"][tr][td][color=#ffffff][b]DOCUMENTAÇÃO[/b][/color][/td][/tr][/table]
+A subcompanhia Ordem Militar possui dois documentos de grande relevância para a manutenção de seu bom funcionamento e controle dos membros, sendo obrigação dos membros estar ciente das regras dispostas, veja:
+
+➔ O [u][url=https://www.policiarcc.com/t31737-om-regimento-interno][b]Regimento Interno[/b][/url][/u] é o documento que estabelece todas as leis homologadas da subcompanhia Ordem Militar, com o objetivo de instruir e definir um padrão de conduta aos seus membros.
+
+➔ O [u][url=https://www.policiarcc.com/t34803-om-codigo-penal-interno][b]Código Penal[/b][/url][/u] é o documento que estabelece todas as punições homologadas da subcompanhia Ordem Militar para aqueles que não cumprem a lei, com o objetivo de definir medidas a fim de disciplinar seus membros.
+
+[table bgcolor="#1a9b86" border="1" style="border-radius: 5px; overflow: hidden; width: 100%"][tr][td][color=#ffffff][b]SUBFÓRUM[/b][/color][/td][/tr][/table]
+Ao acessar o site [b]policiarcc.com/forum[/b], você encontrará o fórum principal da Polícia Militar Revolução Contra o Crime, que é dividido em vários setores com finalidades distintas. Dentre eles, o subfórum da Ordem Militar. Nele, você encontrará todas as orientações necessárias para realizar as suas funções.
+➔ Em caso de dúvidas sobre as funções e funcionamento da subcompanhia, poderá acessar o slide de graduação novamente [b][url=https://docs.google.com/presentation/d/1Uqe065grQii1yJ40NhwWSITsdqM5yvt39QDFo56pfsc/edit#slide=id.p]clicando aqui[/url][/b].
+➔ Para acessar o guia do subfórum, [b][url=https://www.policiarcc.com/t34804-om-guia-do-subforum][b]clique aqui[/b][/url][/b].
+
+Você só terá acesso ao subfórum após ser adicionado(a) por algum ministro. Caso ainda não possua acesso, basta aguardar, pois o grupo é atualizado periodicamente.
+
+[table bgcolor="#1a9b86" border="1" style="border-radius: 5px; overflow: hidden; width: 100%"][tr][td][color=#ffffff][b]COMUNICAÇÃO[/b][/color][/td][/tr][/table]
+Para estabelecer um melhor contato entre os membros da subcompanhia, adentre ao nosso grupo do whatsapp:
+
+[center][table class="rank rondtable" style="transition: none; margin: 0em; color: rgb(255, 255, 255); font-weight: 600; height: 36px; width: 450px; border-radius: 12px; box-shadow: rgba(0, 0, 0, 0.12) 0px 1px 3px, rgba(0, 0, 0, 0.14) 0px 1px 2px, rgba(0, 0, 0, 0.1) 0px 0px 1px 1px inset; line-height: 1.4em; text-shadow: rgba(0, 0, 0, 0.2) 0px 1px 1px; background-image: linear-gradient(to right, rgb(26, 155, 134), rgb(23, 139, 120), rgb(20, 124, 107), rgb(18, 108, 93), rgb(12, 74, 64), rgb(12, 74, 64), rgb(10, 66, 57), rgb(15, 93, 80), rgb(7, 46, 40)); background-size: 1800% 1800%; animation: 4s linear 0s infinite normal none running rainbow; border-collapse: collapse; font-family: Roboto, sans-serif; border-width: initial !important; border-style: none !important; border-color: initial !important;" bgcolor="#1a9b86"]
+[tr style="transition: none; border: none; box-sizing: border-box; margin: 0px; padding: 0px;"][td style="transition: none; box-sizing: border-box; margin: 0px; padding: 15px; border-width: initial !important; border-style: none !important; border-color: initial !important;"][color=white][font=Lexend Deca]Para entrar em nosso grupo do Whatsapp e interagir conosco, [url=https://chat.whatsapp.com/JtsyhpgK35hDpnIRMUOITf][color=#ffffff]CLIQUE AQUI![/url][color=#ffffff][/color][/color][/font][/color][/td][/tr][/table][/center][/justify][/td][/tr][/table]
+
+[font=Poppins][size=12][color=white]Adaptado por i,t
+Todos os direitos reservados à Ordem Militar.[/font][/size][/font][/color][/font][/td][/tr][/table]`;
+
+
+      // Envia MPs se houver aprovados
+     if (aprovados) {
+  const lista = aprovados.split(/\n|,|\//).map(n => n.trim()).filter(Boolean);
+  lista.forEach(nome => {
+    const msg = mpTextoTemplate.replace("{USERNAME}", nome);
+    $.post('/privmsg', {
+      folder: 'inbox',
+      mode: 'post',
+      post: '1',
+      username: nome,
+      subject: "[OM] Carta de Boas Vindas!",
+      message: msg
+    }).done(() => console.log("MP enviada para " + nome))
+    .fail(() => console.log("Erro ao enviar MP para " + nome));
+  });
+
+  // Posta no fórum após um delay (para dar tempo das MPs)
+  setTimeout(() => {
+    $.post('/post', {
+      t: 37957,
+      message: mensagemForum,
+      mode: 'reply',
+      tid: $('[name="tid"]:first').val(),
+      post: 1,
+      attach_sig: 'on'
+    }).done(() => {
+      // Se existir variável reprovados e ela tiver valor, redireciona para página específica
+      if (typeof reprovados !== 'undefined' && reprovados.trim() !== '') {
+      location.href = "http://" + location.host + "/t37957-?view=newest";
+      } else {
+       location.href = "http://" + location.host + "/t37957-?view=newest";
+      }
+    }).fail(() => alert("Erro ao postar no fórum."));
+  }, 600);
+} else {
+  // Sem aprovados: redireciona para inbox normalmente
+  location.href = "https://www.policiarcc.com/f791-da-aplicadores";
+}
+
+
+    } catch (error) {
+      alert("Erro na comunicação: " + error.message);
+    }
+  });
+
+   window.addEventListener("load", () => {
+    document.querySelector(".creditos").classList.add("show");
+  });
+</script>
+<script>
+document.getElementById('entradaForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    document.getElementById('loadingOverlay').style.display = 'flex';
+
+    // Simulação de envio (3 segundos)
+    setTimeout(() => {
+        document.getElementById('loadingOverlay').style.display = 'none';
+      
+    }, 5000);
+});
+</script>
+</body>
+</html>
